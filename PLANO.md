@@ -59,10 +59,10 @@ Semana da prova do Cambridge (18/12) — ~30 min/dia.
 
 Mesma ideia do plano original: 1 fato + 4 dimensões, ligadas sempre de dimensão (um) para fato (muitos).
 
-- [ ] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
-- [ ] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
-- [ ] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
-- [ ] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
+- [x] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
+- [x] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
+- [x] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
+- [x] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
 - [ ] Esconder os campos de chave (ids) na planilha, deixando visíveis só os campos de análise
 
 **Pronto quando:** a tela de relacionamentos mostra a mesma estrela do desenho original (1 fato, 4 dimensões), todas ligadas por relationship (não join físico).
