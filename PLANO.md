@@ -14,8 +14,8 @@ Cada fase termina com um critério de "pronto quando". Só passe para a próxima
 - [x] `git init` + `.gitignore` (ignora `dados/` e `saida/`)
 - [x] Repositório no GitHub (privado por enquanto: `bernardobpinheiro/dashboard-olist`) + primeiro commit
 - [x] DuckDB instalado (`brew install duckdb`)
-- [ ] Baixar a base "Brazilian E-Commerce Public Dataset by Olist" no Kaggle e descompactar em `dados/` (manual, pelo site)
-- [ ] Baixar e instalar o Tableau Public Desktop (tableau.com/products/public/download) — nativo de Mac
+- [x] Baixar a base "Brazilian E-Commerce Public Dataset by Olist" no Kaggle e descompactar em `dados/` (manual, pelo site)
+- [x] Baixar e instalar o Tableau Public Desktop (tableau.com/products/public/download) — nativo de Mac
 - [ ] Criar conta gratuita no Tableau Public (necessária para publicar depois)
 
 **Pronto quando:** os CSVs estão em `dados/`, o DuckDB abre e o Tableau Public Desktop abriu pelo menos uma vez.
@@ -35,20 +35,23 @@ Sem mudanças: todo o trabalho é em SQL no DuckDB.
 
 Cuidados: filtrar `order_status = 'delivered'` para atraso; ficar com a avaliação mais recente por pedido; produtos sem categoria → "sem categoria". A faixa de atraso (no prazo / 1-7 dias / 8+ dias) pode já virar uma coluna aqui, em SQL — mais simples do que recriar depois no Tableau.
 
+- [x] Rodar `sql/run.sh` (executa os 6 scripts em sequência)
+- [x] Conferir contagens e amostra (`sql/07_checagem.sql`): fato_pedidos 112.650 · dim_clientes 99.441 · dim_produtos 32.951 · dim_vendedores 3.095 · pagamentos 99.440
+- [x] CSVs tratados exportados em `saida/`
+
 **Pronto quando:** cada tabela conferida com `COUNT(*)` e `SELECT ... LIMIT 10`, CSVs em `saida/`.
 
 ## Fase 2: Primeiros passos no Tableau Public (semana 2, leve)
 
 Semana da prova do Cambridge (18/12) — ~30 min/dia.
 
-1. Trilha gratuita do Tableau (tableau.com/learn/training, free training videos), focando em **relacionamentos entre tabelas** e **campos calculados**.
-2. Exercício:
-   - Conectar só `fato_pedidos.csv` e `dim_clientes.csv` (Conectar a dados → Arquivo de texto)
-   - Ligar as duas pelo `customer_id` na tela de relacionamentos
-   - Criar o campo calculado `Receita Total = SUM([price])`
-   - Fazer um gráfico de barras de receita por estado e usar um filtro de ano
-   - Clicar numa barra e ver o destaque (highlight) passar para o outro gráfico
-3. Descartar o exercício (não publicar). O arquivo de verdade começa do zero na Fase 3.
+- [ ] Trilha gratuita do Tableau (tableau.com/learn/training, free training videos), focando em **relacionamentos entre tabelas** e **campos calculados**
+- [x] Conectar só `fato_pedidos.csv` e `dim_clientes.csv` (Conectar a dados → Arquivo de texto)
+- [x] Ligar as duas pelo `customer_id` na tela de relacionamentos
+- [x] Criar o campo calculado `Receita Total = SUM([price])`
+- [x] Fazer um gráfico de barras de receita por estado e usar um filtro de ano
+- [ ] (opcional) Segunda planilha + dashboard com ação de filtro, pra ver o destaque passar entre gráficos
+- [x] Descartar o exercício (não publicar). O arquivo de verdade começa do zero na Fase 3.
 
 **Pronto quando:** você explica com suas palavras o que é um relacionamento e por que o campo calculado muda quando você filtra.
 
@@ -56,11 +59,11 @@ Semana da prova do Cambridge (18/12) — ~30 min/dia.
 
 Mesma ideia do plano original: 1 fato + 4 dimensões, ligadas sempre de dimensão (um) para fato (muitos).
 
-- [ ] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
-- [ ] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
-- [ ] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
-- [ ] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
-- [ ] Esconder os campos de chave (ids) na planilha, deixando visíveis só os campos de análise
+- [x] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
+- [x] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
+- [x] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
+- [x] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
+- [x] Esconder os campos de chave (ids) na planilha, deixando visíveis só os campos de análise
 
 **Pronto quando:** a tela de relacionamentos mostra a mesma estrela do desenho original (1 fato, 4 dimensões), todas ligadas por relationship (não join físico).
 
@@ -80,6 +83,15 @@ Equivalente às medidas DAX do plano original — mesma lógica, sintaxe do Tabl
 
 A LOD (`{FIXED ...}`) na Nota Média existe pelo mesmo motivo do `AVERAGEX` no plano original: a fato tem 1 linha por item, então um pedido com 3 itens contaria a nota 3x sem a correção.
 
+- [ ] Receita Total
+- [ ] Qtd Pedidos
+- [ ] Ticket Médio
+- [ ] Crescimento %
+- [ ] % Pedidos Atrasados
+- [ ] Nota Média
+- [ ] % Clientes Recorrentes
+- [ ] Conferir cada campo contra o mesmo cálculo em SQL
+
 **Pronto quando:** cada campo calculado foi conferido contra o mesmo número calculado em SQL no DuckDB.
 
 ## Fase 5: As 3 dashboards (semana 4)
@@ -97,11 +109,20 @@ Dicas:
 - Usar "Actions" (ações de filtro) entre as planilhas de um mesmo dashboard, equivalente ao cross-filter automático do Power BI.
 - Mapas do Tableau são geralmente melhores que os do Power BI para o Brasil, mas manter o plano B de barras por estado se o geocoding de alguma cidade falhar.
 
+- [ ] Dashboard "Visão geral"
+- [ ] Dashboard "Logística"
+- [ ] Dashboard "Satisfação"
+- [ ] Mesmo layout/paleta nos 3 e ações de filtro entre as planilhas de cada um
+
 **Pronto quando:** os 3 dashboards respondem às perguntas sem explicação, e os filtros/ações funcionam em todos os gráficos.
 
 ## Fase 6: Conclusões e recomendações (semana 4) — igual ao plano original
 
 Três conclusões, cada uma com: (1) o que os dados mostram, com número; (2) por que importa para o negócio; (3) o que fazer. Candidatas: atraso x nota, estados com mais atraso, categorias que mais faturam.
+
+- [ ] Conclusão 1 (Vendas)
+- [ ] Conclusão 2 (Logística)
+- [ ] Conclusão 3 (Satisfação)
 
 **Pronto quando:** as 3 conclusões cabem em uma página e cada número pode ser apontado num gráfico.
 
