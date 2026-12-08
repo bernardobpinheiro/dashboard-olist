@@ -59,11 +59,11 @@ Semana da prova do Cambridge (18/12) — ~30 min/dia.
 
 Mesma ideia do plano original: 1 fato + 4 dimensões, ligadas sempre de dimensão (um) para fato (muitos).
 
-- [x] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
-- [x] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
-- [x] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
-- [x] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
-- [x] Esconder os campos de chave (ids) na planilha, deixando visíveis só os campos de análise
+- [ ] Conectar os 5 CSVs de `saida/` (fato_pedidos, dim_clientes, dim_produtos, dim_vendedores, pagamentos)
+- [ ] Conferir tipos de dados na aba de conexão: datas como Data, valores como Número (decimal)
+- [ ] Criar os relacionamentos na tela de modelo (não usar "Join" nem "Blend" — usar **Relationships**, que é o equivalente do esquema estrela do Power BI e evita duplicar linhas)
+- [ ] O Tableau já gera uma hierarquia de datas automática a partir de qualquer campo de data — não é preciso recriar uma `dim_datas` manual
+- [ ] Esconder os campos de chave (ids) na planilha, deixando visíveis só os campos de análise
 
 **Pronto quando:** a tela de relacionamentos mostra a mesma estrela do desenho original (1 fato, 4 dimensões), todas ligadas por relationship (não join físico).
 
@@ -83,6 +83,19 @@ Equivalente às medidas DAX do plano original — mesma lógica, sintaxe do Tabl
 
 A LOD (`{FIXED ...}`) na Nota Média existe pelo mesmo motivo do `AVERAGEX` no plano original: a fato tem 1 linha por item, então um pedido com 3 itens contaria a nota 3x sem a correção.
 
+Gabarito pra conferir (calculado em `sql/08_gabarito.sql`, com os CSVs atuais):
+
+| Medida | Valor de referência |
+| --- | --- |
+| Receita Total | R$ 13.591.643,70 |
+| Qtd Pedidos | 98.666 |
+| Ticket Médio | R$ 137,75 |
+| % Pedidos Atrasados | 6,77% |
+| Nota Média | 4,105 |
+| % Clientes Recorrentes | 3,05% |
+
+Crescimento % não tem um único número de referência (é mês a mês), mas o script também gera a receita e o crescimento mês a mês pra comparar pelo menos um ponto — repare que set/2016 e set/2018 têm pouquíssimos pedidos (começo/fim da base), então o crescimento desses meses é sempre fora da curva; não é erro seu.
+
 - [ ] Receita Total
 - [ ] Qtd Pedidos
 - [ ] Ticket Médio
@@ -90,7 +103,7 @@ A LOD (`{FIXED ...}`) na Nota Média existe pelo mesmo motivo do `AVERAGEX` no p
 - [ ] % Pedidos Atrasados
 - [ ] Nota Média
 - [ ] % Clientes Recorrentes
-- [ ] Conferir cada campo contra o mesmo cálculo em SQL
+- [ ] Conferir cada campo contra o gabarito acima
 
 **Pronto quando:** cada campo calculado foi conferido contra o mesmo número calculado em SQL no DuckDB.
 
