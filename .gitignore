@@ -2,3 +2,6 @@ dados/
 saida/
 *.pbix.bak
 .DS_Store
+
+# DuckDB gerado localmente
+*.duckdb
