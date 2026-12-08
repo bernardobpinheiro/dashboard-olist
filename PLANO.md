@@ -96,9 +96,9 @@ Gabarito pra conferir (calculado em `sql/08_gabarito.sql`, com os CSVs atuais):
 
 Crescimento % não tem um único número de referência (é mês a mês), mas o script também gera a receita e o crescimento mês a mês pra comparar pelo menos um ponto — repare que set/2016 e set/2018 têm pouquíssimos pedidos (começo/fim da base), então o crescimento desses meses é sempre fora da curva; não é erro seu.
 
-- [ ] Receita Total
-- [ ] Qtd Pedidos
-- [ ] Ticket Médio
+- [x] Receita Total
+- [x] Qtd Pedidos
+- [x] Ticket Médio
 - [ ] Crescimento %
 - [ ] % Pedidos Atrasados
 - [ ] Nota Média
