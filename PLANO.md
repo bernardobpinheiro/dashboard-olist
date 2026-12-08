@@ -100,9 +100,9 @@ Crescimento % não tem um único número de referência (é mês a mês), mas o 
 - [x] Qtd Pedidos
 - [x] Ticket Médio
 - [ ] Crescimento %
-- [ ] % Pedidos Atrasados
-- [ ] Nota Média
-- [ ] % Clientes Recorrentes
+- [x] % Pedidos Atrasados
+- [x] Nota Média
+- [x] % Clientes Recorrentes
 - [ ] Conferir cada campo contra o gabarito acima
 
 **Pronto quando:** cada campo calculado foi conferido contra o mesmo número calculado em SQL no DuckDB.
