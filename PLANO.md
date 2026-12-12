@@ -139,15 +139,15 @@ Três conclusões, cada uma com: (1) o que os dados mostram, com número; (2) po
 
 **Pronto quando:** as 3 conclusões cabem em uma página e cada número pode ser apontado num gráfico.
 
-## Fase 7: Publicação, GitHub e currículo (semana 5)
+## Fase 7: Publicação, GitHub e currículo (semana 5) — quase pronta (falta repositório público + currículo)
 
-- [ ] Publicar o workbook no Tableau Public (Servidor → Salvar no Tableau Public) — gera um link público navegável sem precisar instalar nada
-- [ ] Salvar o `.twbx` (pacote do workbook) no repositório também, como backup
-- [ ] Prints das 3 dashboards em `prints/`
-- [ ] GIF ou vídeo curto (30-60s) clicando nos filtros
-- [ ] Print da tela de relacionamentos, mostrando o esquema estrela
-- [ ] README com: objetivo, perguntas, como reproduzir (link do Kaggle + ordem dos SQLs), link do dashboard no Tableau Public, prints e as 3 conclusões
-- [ ] Revisar o README como se fosse o recrutador: em 1 minuto dá pra entender o projeto e já clicar no link vivo do dashboard?
+- [x] Publicar o workbook no Tableau Public (Servidor → Salvar no Tableau Public) — gera um link público navegável sem precisar instalar nada
+- [x] Salvar o `.twbx` (pacote do workbook) no repositório também, como backup
+- [x] Prints das 3 dashboards em `prints/`
+- [x] GIF ou vídeo curto (30-60s) clicando nos filtros
+- [x] Esquema estrela documentado no README (diagrama Mermaid; print da tela de relacionamentos opcional)
+- [x] README com: objetivo, perguntas, como reproduzir (link do Kaggle + ordem dos SQLs), link do dashboard no Tableau Public, prints e as 3 conclusões
+- [x] Revisar o README como se fosse o recrutador: em 1 minuto dá pra entender o projeto e já clicar no link vivo do dashboard?
 - [ ] Adicionar ao currículo e LinkedIn (com o link do Tableau Public, que é clicável e interativo — vantagem sobre um `.pbix`)
 - [ ] Decidir se o repositório fica público nesse ponto (hoje está privado) e fixar no perfil do GitHub
 
